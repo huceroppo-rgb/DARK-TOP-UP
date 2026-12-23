@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DiamondTop · Game Top-Up</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f3f6fc;
+            color: #0b1a2e;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .portfolio-card {
+            max-width: 1400px;
+            width: 100%;
+            background: white;
+            border-radius: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.2s;
+        }
+
+        /* Header / top bar */
+        .top-bar {
+            padding: 20px 32px;
+            background: #ffffff;
+            border-bottom: 1px solid #e9edf4;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: -0.3px;
+            color: #0b1a2e;
+        }
+
+        .brand i {
+            color: #2a6df4;
+            font-size: 2rem;
+        }
+
+        .brand span {
+            background: linear-gradient(135deg, #0b1a2e 0%, #1f3a6b 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .badge {
+            background: #e8f0fe;
+            padding: 8px 18px;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #1d4ed8;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #cddffc;
+        }
+
+        .badge i {
+            font-size: 1rem;
+        }
+
+        /* main content area: split layout */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            background: #ffffff;
+        }
+
+        /* left side — storefront */
+        .storefront {
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            border-right: 1px solid #e9edf4;
+        }
+
+        .hero-tagline h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+            margin-bottom: 8px;
+            background: linear-gradient(145deg, #192b44, #28539c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-tagline p {
+            color: #4b5c77;
+            font-weight: 400;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hero-tagline p i {
+            color: #2a6df4;
+        }
+
+        .game-selector {
+            background: #f5f9ff;
+            border-radius: 28px;
+            padding: 24px;
+            border: 1px solid #dde9fc;
+        }
+
+        .section-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            color: #2a6df4;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .game-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .game-pill {
+            background: white;
+            border: 1.5px solid #e1eaf5;
+            border-radius: 60px;
+            padding: 12px 24px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.15s;
+            color: #1e2e4a;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .game-pill i {
+            color: #2a6df4;
+            font-size: 1.1rem;
+        }
+
+        .game-pill.active {
+            background: #2a6df4;
+            border-color: #2a6df4;
+            color: white;
+            box-shadow: 0 8px 18px -6px #2a6df4aa;
+        }
+
+        .game-pill.active i {
+            color: white;
+        }
+
+        .diamond-amounts {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .amount-card {
+            background: white;
+            border: 1.5px solid #e1eaf5;
+            border-radius: 20px;
+            padding: 16px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.1s;
+            font-weight: 600;
+            color: #0b1a2e;
+        }
+
+        .amount-card i {
+            color: #ffb347;
+            font-size: 1.6rem;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .amount-card.active {
+            background: #2a6df4;
+            border-color: #2a6df4;
+            color: white;
+        }
+
+        .amount-card.active i {
+            color: #ffe28c;
+        }
+
+        .price-tag {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #2a6df4;
+            margin-top: 4px;
+        }
+
+        .amount-card.active .price-tag {
+            color: #e0ecff;
+        }
+
+        .purchase-area {
+            background: #f5f9ff;
+            border-radius: 24px;
+            padding: 24px;
+            border: 1px solid #dde9fc;
+            margin-top: 4px;
+        }
+
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 500;
+            margin-bottom: 16px;
+        }
+
+        .summary-line span:first-child {
+            color: #4b5c77;
+        }
+
+        .summary-line .total-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0b1a2e;
+        }
+
+        .btn-primary {
+            background: #2a6df4;
+            border: none;
+            border-radius: 60px;
+            padding: 16px 28px;
+            width: 100%;
+            font-weight: 700;
+            font-size: 1rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.15s;
+            box-shadow: 0 8px 20px -8px #2a6df4;
+            border: 1px solid #2a6df4;
+        }
+
+        .btn-primary:hover {
+            background: #1a56d0;
+            box-shadow: 0 12px 24px -8px #2a6df4;
+            transform: scale(1.01);
+        }
+
+        .btn-primary i {
+            font-size: 1.2rem;
+        }
+
+        /* right side — admin panel */
+        .admin-panel {
+            background: #ffffff;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-header h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.4px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .admin-header h3 i {
+            color: #2a6df4;
+            background: #e8f0fe;
+            padding: 8px;
+            border-radius: 14px;
+            font-size: 1.4rem;
+        }
+
+        .admin-badge {
+            background: #eaf9e9;
+            color: #1f7a4c;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid #bde0c2;
+        }
+
+        .api-card {
+            background: #f9fcff;
+            border: 1px solid #d9e6ff;
+            border-radius: 24px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .api-card .label {
+            font-weight: 600;
+            color: #1e2e4a;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+
+        .api-card .label i {
+            color: #2a6df4;
+        }
+
+        .api-input-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .api-input-group input {
+            flex: 1;
+            padding: 14px 18px;
+            border: 1.5px solid #dde3ec;
+            border-radius: 60px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            background: white;
+            transition: all 0.1s;
+        }
+
+        .api-input-group input:focus {
+            outline: none;
+            border-color: #2a6df4;
+            box-shadow: 0 0 0 4px #2a6df41a;
+        }
+
+        .api-input-group button {
+            background: #0b1a2e;
+            border: none;
+            border-radius: 60px;
+            padding: 0 24px;
+            color: white;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: 0.1s;
+            white-space: nowrap;
+        }
+
+        .api-input-group button:hover {
+            background: #1f2e47;
+        }
+
+        .api-status {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.9rem;
+            background: #ffffff;
+            padding: 12px 16px;
+            border-radius: 40px;
+            border: 1px solid #e9edf4;
+            color: #4b5c77;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #cdd9e9;
+        }
+
+        .status-dot.active {
+            background: #1f9a4b;
+            box-shadow: 0 0 0 3px #1f9a4b33;
+        }
+
+        .api-url-display {
+            background: #f2f6fe;
+            padding: 12px 16px;
+            border-radius: 18px;
+            font-family: 'Inter', monospace;
+            font-size: 0.85rem;
+            word-break: break-all;
+            border: 1px solid #cfdefa;
+            color: #1d4ed8;
+        }
+
+        .admin-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            color: #8c9bb0;
+            font-size: 0.8rem;
+            border-top: 1px solid #e9edf4;
+            padding-top: 20px;
+        }
+
+        .admin-footer i {
+            color: #2a6df4;
+        }
+
+        /* responsive */
+        @media (max-width: 1000px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+            .storefront {
+                border-right: none;
+                border-bottom: 1px solid #e9edf4;
+            }
+        }
+
+        @media (max-width: 550px) {
+            body { padding: 12px; }
+            .top-bar { padding: 16px 20px; }
+            .storefront, .admin-panel { padding: 20px; }
+            .diamond-amounts { grid-template-columns: 1fr 1fr; }
+        }
+
+        /* small touches */
+        .toast-msg {
+            background: #0b1a2e;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 12px 24px -12px #0b1a2e;
+            margin-top: 10px;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+    </style>
+</head>
+<body>
+    <div class="portfolio-card">
+        <!-- top bar -->
+        <div class="top-bar">
+            <div class="brand">
+                <i class="fas fa-gem"></i>
+                <span>DiamondTop</span>
+            </div>
+            <div class="badge">
+                <i class="fas fa-rocket"></i>
+                <span>Instant top‑up · Portfolio demo</span>
+            </div>
+        </div>
+
+        <!-- main split -->
+        <div class="main-grid">
+            <!-- STOREFRONT (left) -->
+            <div class="storefront">
+                <div class="hero-tagline">
+                    <h2>Top up diamonds, instantly.</h2>
+                    <p><i class="fas fa-bolt"></i> Real-time API · secure delivery</p>
+                </div>
+
+                <!-- game selector -->
+                <div class="game-selector">
+                    <div class="section-label"><i class="fas fa-gamepad"></i> Select game</div>
+                    <div class="game-pills" id="gamePills">
+                        <div class="game-pill active" data-game="Mobile Legends"><i class="fas fa-mobile-alt"></i> Mobile Legends</div>
+                        <div class="game-pill" data-game="Free Fire"><i class="fas fa-fire"></i> Free Fire</div>
+                        <div class="game-pill" data-game="Genshin Impact"><i class="fas fa-star"></i> Genshin</div>
+                    </div>
+                </div>
+
+                <!-- diamond packs -->
+                <div>
+                    <div class="section-label"><i class="fas fa-gem"></i> Diamond amount</div>
+                    <div class="diamond-amounts" id="diamondAmounts">
+                        <div class="amount-card active" data-diamonds="86" data-price="1.49">
+                            <i class="fas fa-gem"></i> 86
+                            <span class="price-tag">$1.49</span>
+                        </div>
+                        <div class="amount-card" data-diamonds="172" data-price="2.79">
+                            <i class="fas fa-gem"></i> 172
+                            <span class="price-tag">$2.79</span>
+                        </div>
+                        <div class="amount-card" data-diamonds="257" data-price="3.99">
+                            <i class="fas fa-gem"></i> 257
+                            <span class="price-tag">$3.99</span>
+                        </div>
+                        <div class="amount-card" data-diamonds="343" data-price="4.99">
+                            <i class="fas fa-gem"></i> 343
+                            <span class="price-tag">$4.99</span>
+                        </div>
+                        <div class="amount-card" data-diamonds="514" data-price="6.99">
+                            <i class="fas fa-gem"></i> 514
+                            <span class="price-tag">$6.99</span>
+                        </div>
+                        <div class="amount-card" data-diamonds="1028" data-price="12.99">
+                            <i class="fas fa-gem"></i> 1028
+                            <span class="price-tag">$12.99</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- purchase summary + button -->
+                <div class="purchase-area">
+                    <div class="summary-line">
+                        <span><i class="fas fa-shopping-cart" style="margin-right: 8px;"></i>Total</span>
+                        <span class="total-price" id="totalPrice">$1.49</span>
+                    </div>
+                    <button class="btn-primary" id="topUpBtn">
+                        <i class="fas fa-bolt"></i> Top up now
+                    </button>
+                    <div id="toastContainer" style="min-height: 40px;">
+                        <!-- toast message injected via js -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- ADMIN PANEL (right) -->
+            <div class="admin-panel">
+                <div class="admin-header">
+                    <h3><i class="fas fa-cog"></i> Admin panel</h3>
+                    <div class="admin-badge"><i class="fas fa-circle"></i> API ready</div>
+                </div>
+
+                <!-- API card -->
+                <div class="api-card">
+                    <div>
+                        <div class="label"><i class="fas fa-key"></i> API key</div>
+                        <div class="api-input-group">
+                            <input type="text" id="apiKeyInput" placeholder="sk_live_..." value="sk_live_demo_7a3f9b2c">
+                            <button id="saveApiBtn"><i class="fas fa-save"></i> Save</button>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="label"><i class="fas fa-link"></i> Real API URL</div>
+                        <div class="api-input-group">
+                            <input type="text" id="apiUrlInput" placeholder="https://api.diamondtop.com/v1/topup" value="https://api.diamondtop.com/v1/topup">
+                        </div>
+                    </div>
+                    <div class="api-status">
+                        <span class="status-dot active" id="statusDot"></span>
+                        <span id="statusText">Connected · API key and URL saved</span>
+                    </div>
+                    <div class="api-url-display" id="apiUrlDisplay">
+                        https://api.diamondtop.com/v1/topup
+                    </div>
+                </div>
+
+                <!-- placeholder for formal info -->
+                <div style="font-size: 0.9rem; color: #4b5c77; display: flex; flex-direction: column; gap: 12px;">
+                    <div style="display: flex; align-items: center; gap: 12px; background: #f5f9ff; padding: 12px 16px; border-radius: 20px;">
+                        <i class="fas fa-shield-alt" style="color: #2a6df4; font-size: 1.2rem;"></i>
+                        <span>Real API key & endpoint stored securely (demo).</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 12px; background: #f5f9ff; padding: 12px 16px; border-radius: 20px;">
+                        <i class="fas fa-credit-card" style="color: #2a6df4; font-size: 1.2rem;"></i>
+                        <span>Admin can override API URL anytime.</span>
+                    </div>
+                </div>
+
+                <div class="admin-footer">
+                    <span><i class="fas fa-lock"></i> Admin panel · secure area</span>
+                    <span><i class="fas fa-code-branch"></i> v1.4.0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript for interactivity, real API simulation, admin config -->
+    <script>
+        (function() {
+            // ----- STATE -----
+            let selectedGame = 'Mobile Legends';
+            let selectedDiamonds = 86;
+            let selectedPrice = 1.49;
+
+            // API settings (defaults)
+            let apiKey = 'sk_live_demo_7a3f9b2c';
+            let apiUrl = 'https://api.diamondtop.com/v1/topup';
+
+            // DOM elements
+            const gamePills = document.querySelectorAll('.game-pill');
+            const amountCards = document.querySelectorAll('.amount-card');
+            const totalPriceEl = document.getElementById('totalPrice');
+            const topUpBtn = document.getElementById('topUpBtn');
+      
